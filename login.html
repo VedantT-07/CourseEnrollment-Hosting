@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Course Enrollment - Login</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-page">
+
+
+    <div class="login-container">
+
+
+        <h1>Course Enrollment</h1>
+
+        <p>Student Login</p>
+
+
+        <form id="loginForm">
+
+
+            <!-- USERNAME -->
+
+            <div class="form-group">
+
+                <label for="username">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter username"
+                >
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter password"
+                >
+
+            </div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                id="loginBtn"
+                class="btn btn-primary">
+
+                Login
+
+            </button>
+
+
+            <!-- ERROR MESSAGE -->
+
+            <div
+                id="errorMessage"
+                class="error-message">
+
+            </div>
+
+
+        </form>
+
+
+        <!-- DEMO INFORMATION -->
+
+        <div class="demo-login">
+
+            <strong>Demo Account</strong>
+
+            <br><br>
+
+            Username:
+            <strong>student1</strong>
+
+            <br>
+
+            Password:
+            <strong>Student@123</strong>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    /*
+     * LOGIN FUNCTION
+     */
+
+    document
+        .getElementById("loginForm")
+        .addEventListener("submit", function(event) {
+
+
+            event.preventDefault();
+
+
+            const username =
+                document
+                    .getElementById("username")
+                    .value
+                    .trim();
+
+
+            const password =
+                document
+                    .getElementById("password")
+                    .value
+                    .trim();
+
+
+            const errorMessage =
+                document
+                    .getElementById("errorMessage");
+
+
+            /*
+             * VALIDATION
+             */
+
+            if (username === "" &&
+                password === "") {
+
+                errorMessage.style.display =
+                    "block";
+
+                errorMessage.innerText =
+                    "Username and password are required.";
+
+                return;
+            }
+
+
+            if (username === "") {
+
+                errorMessage.style.display =
+                    "block";
+
+                errorMessage.innerText =
+                    "Username is required.";
+
+                return;
+            }
+
+
+            if (password === "") {
+
+                errorMessage.style.display =
+                    "block";
+
+                errorMessage.innerText =
+                    "Password is required.";
+
+                return;
+            }
+
+
+            /*
+             * DEMO LOGIN
+             */
+
+            if (username === "student1" &&
+                password === "Student@123") {
+
+
+                /*
+                 * Store logged-in user
+                 */
+
+                localStorage.setItem(
+                    "loggedInUser",
+                    username
+                );
+
+
+                /*
+                 * Go to course page
+                 */
+
+                window.location.href =
+                    "enrollment.html";
+
+            }
+
+
+            else {
+
+                errorMessage.style.display =
+                    "block";
+
+                errorMessage.innerText =
+                    "Invalid username or password.";
+
+            }
+
+
+        });
+
+
+</script>
+
+
+</body>
+
+</html>

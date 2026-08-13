@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Enrollment</title>
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+     ========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        Student Enrollment System
+
+    </div>
+
+    <div>
+
+        <a href="#"
+           id="logoutBtn"
+           style="color:white;
+                  text-decoration:none;">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     ENROLLMENT FORM
+     ========================= -->
+
+<div class="form-page">
+
+
+    <div class="form-container">
+
+
+        <h1>
+
+            Student Enrollment
+
+        </h1>
+
+
+        <p class="form-description">
+
+            Enter student details to enroll
+            in a course.
+
+        </p>
+
+
+        <!-- =========================
+             FORM
+             ========================= -->
+
+        <form id="enrollmentForm">
+
+
+            <!-- STUDENT NAME -->
+
+            <div class="form-group">
+
+                <label for="studentName">
+
+                    Student Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    placeholder="Enter student name"
+                >
+
+                <small
+                    id="studentNameError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- ROLL NUMBER -->
+
+            <div class="form-group">
+
+                <label for="rollNumber">
+
+                    Roll Number
+
+                </label>
+
+                <input
+                    type="text"
+                    id="rollNumber"
+                    name="rollNumber"
+                    placeholder="Enter roll number"
+                >
+
+                <small
+                    id="rollNumberError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+
+                    Email
+
+                </label>
+
+                <input
+                    type="text"
+                    id="email"
+                    name="email"
+                    placeholder="Enter email address"
+                >
+
+                <small
+                    id="emailError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- BRANCH -->
+
+            <div class="form-group">
+
+                <label for="branch">
+
+                    Branch
+
+                </label>
+
+                <select
+                    id="branch"
+                    name="branch">
+
+                    <option value="">
+
+                        Select Branch
+
+                    </option>
+
+                    <option value="CSE">
+
+                        Computer Science Engineering
+
+                    </option>
+
+                    <option value="IT">
+
+                        Information Technology
+
+                    </option>
+
+                    <option value="ECE">
+
+                        Electronics and Communication
+
+                    </option>
+
+                    <option value="ME">
+
+                        Mechanical Engineering
+
+                    </option>
+
+                    <option value="CE">
+
+                        Civil Engineering
+
+                    </option>
+
+                </select>
+
+
+                <small
+                    id="branchError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- YEAR -->
+
+            <div class="form-group">
+
+                <label for="year">
+
+                    Year
+
+                </label>
+
+                <select
+                    id="year"
+                    name="year">
+
+                    <option value="">
+
+                        Select Year
+
+                    </option>
+
+                    <option value="1">
+
+                        First Year
+
+                    </option>
+
+                    <option value="2">
+
+                        Second Year
+
+                    </option>
+
+                    <option value="3">
+
+                        Third Year
+
+                    </option>
+
+                    <option value="4">
+
+                        Fourth Year
+
+                    </option>
+
+                </select>
+
+
+                <small
+                    id="yearError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label for="course">
+
+                    Course
+
+                </label>
+
+                <select
+                    id="course"
+                    name="course">
+
+                    <option value="">
+
+                        Select Course
+
+                    </option>
+
+                    <option value="Java Programming">
+
+                        Java Programming
+
+                    </option>
+
+                    <option value="Python Programming">
+
+                        Python Programming
+
+                    </option>
+
+                    <option value="Database Management">
+
+                        Database Management
+
+                    </option>
+
+                    <option value="Web Development">
+
+                        Web Development
+
+                    </option>
+
+                </select>
+
+
+                <small
+                    id="courseError"
+                    class="field-error">
+
+                </small>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                id="submitBtn"
+                class="submit-btn">
+
+                Submit
+
+            </button>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="successMessage"
+                class="success-message">
+
+            </div>
+
+
+            <!-- GENERAL ERROR -->
+
+            <div
+                id="formError"
+                class="form-error">
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* =========================================
+   CHECK LOGIN
+   ========================================= */
+
+const loggedInUser =
+    localStorage.getItem("loggedInUser");
+
+
+if (!loggedInUser) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+/* =========================================
+   GET FORM
+   ========================================= */
+
+const form =
+    document.getElementById(
+        "enrollmentForm"
+    );
+
+
+/* =========================================
+   SUBMIT FORM
+   ========================================= */
+
+form.addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+
+        /* Clear previous errors */
+
+        clearErrors();
+
+
+        /* Get values */
+
+        const studentName =
+            document.getElementById(
+                "studentName"
+            ).value.trim();
+
+
+        const rollNumber =
+            document.getElementById(
+                "rollNumber"
+            ).value.trim();
+
+
+        const email =
+            document.getElementById(
+                "email"
+            ).value.trim();
+
+
+        const branch =
+            document.getElementById(
+                "branch"
+            ).value;
+
+
+        const year =
+            document.getElementById(
+                "year"
+            ).value;
+
+
+        const course =
+            document.getElementById(
+                "course"
+            ).value;
+
+
+        let valid = true;
+
+
+        /* =================================
+           STUDENT NAME VALIDATION
+           ================================= */
+
+        if (studentName === "") {
+
+            showError(
+                "studentNameError",
+                "Student name is required."
+            );
+
+            valid = false;
+
+        }
+
+        else if (
+            !/^[A-Za-z ]+$/.test(
+                studentName
+            )
+        ) {
+
+            showError(
+                "studentNameError",
+                "Name should contain only letters."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           ROLL NUMBER VALIDATION
+           ================================= */
+
+        if (rollNumber === "") {
+
+            showError(
+                "rollNumberError",
+                "Roll number is required."
+            );
+
+            valid = false;
+
+        }
+
+        else if (
+            !/^[A-Za-z0-9]+$/.test(
+                rollNumber
+            )
+        ) {
+
+            showError(
+                "rollNumberError",
+                "Invalid roll number."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           EMAIL VALIDATION
+           ================================= */
+
+        const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+        if (email === "") {
+
+            showError(
+                "emailError",
+                "Email is required."
+            );
+
+            valid = false;
+
+        }
+
+        else if (
+            !emailPattern.test(email)
+        ) {
+
+            showError(
+                "emailError",
+                "Enter a valid email address."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           BRANCH VALIDATION
+           ================================= */
+
+        if (branch === "") {
+
+            showError(
+                "branchError",
+                "Please select a branch."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           YEAR VALIDATION
+           ================================= */
+
+        if (year === "") {
+
+            showError(
+                "yearError",
+                "Please select a year."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           COURSE VALIDATION
+           ================================= */
+
+        if (course === "") {
+
+            showError(
+                "courseError",
+                "Please select a course."
+            );
+
+            valid = false;
+
+        }
+
+
+        /* =================================
+           IF INVALID
+           ================================= */
+
+        if (!valid) {
+
+            document.getElementById(
+                "formError"
+            ).innerText =
+                "Please correct the errors above.";
+
+            document.getElementById(
+                "formError"
+            ).style.display =
+                "block";
+
+            return;
+
+        }
+
+
+        /* =================================
+           IF VALID
+           ================================= */
+
+        document.getElementById(
+            "successMessage"
+        ).innerText =
+            "Enrollment successful!";
+
+
+        document.getElementById(
+            "successMessage"
+        ).style.display =
+            "block";
+
+
+        /*
+         * For the temporary frontend version,
+         * store enrollment locally.
+         *
+         * Later this will be replaced by
+         * a Java/MySQL backend request.
+         */
+
+        const enrollment = {
+
+            studentName: studentName,
+
+            rollNumber: rollNumber,
+
+            email: email,
+
+            branch: branch,
+
+            year: year,
+
+            course: course
+
+        };
+
+
+        localStorage.setItem(
+            "enrollmentData",
+            JSON.stringify(
+                enrollment
+            )
+        );
+
+
+    }
+);
+
+
+/* =========================================
+   SHOW ERROR
+   ========================================= */
+
+function showError(
+    elementId,
+    message
+) {
+
+    document.getElementById(
+        elementId
+    ).innerText = message;
+
+}
+
+
+/* =========================================
+   CLEAR ERRORS
+   ========================================= */
+
+function clearErrors() {
+
+    const errors =
+        document.querySelectorAll(
+            ".field-error"
+        );
+
+
+    errors.forEach(
+        function(error) {
+
+            error.innerText = "";
+
+        }
+    );
+
+
+    document.getElementById(
+        "formError"
+    ).style.display =
+        "none";
+
+
+    document.getElementById(
+        "successMessage"
+    ).style.display =
+        "none";
+
+}
+
+
+/* =========================================
+   LOGOUT
+   ========================================= */
+
+document
+    .getElementById("logoutBtn")
+    .addEventListener(
+        "click",
+        function(event) {
+
+            event.preventDefault();
+
+
+            localStorage.removeItem(
+                "loggedInUser"
+            );
+
+
+            localStorage.removeItem(
+                "enrollmentData"
+            );
+
+
+            window.location.href =
+                "login.html";
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
